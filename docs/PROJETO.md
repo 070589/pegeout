@@ -1,9 +1,17 @@
 # Projeto Painel 206
 
+## Carro deste projeto
+
+- Peugeot 206 1.6 Feline 2006. Câmbio: a confirmar.
+- Rádio não original: localizar os fios da VAN no chicote antes de ligar.
+- iPhone para uso diário e tablet Android disponível.
+- Medidas do visor central: pendentes.
+
 ## 1. O que os vídeos mostram
 
 | Item | O que aparece | Certeza |
 |---|---|---|
+| Carro | 206 Feline 1.6 16V Flex (linha "Veículo" do app; ano e pneu ilegíveis) | Legível, com pouca nitidez |
 | Processador | ESP32 (o app diz "Conectado à ESP32 pelo Wi-Fi") | Visto no vídeo |
 | Visor | LCD colorido em barra (a capa do álbum aparece colorida), atrás da moldura original | Visto; modelo e tamanho não são citados |
 | Dados do carro | Rede VAN conforto | Muito provável: os alertas são os mesmos da VAN, inclusive "falha no acendimento automático" |
@@ -97,7 +105,10 @@ Guarde o visor original: se algo no carro depender dele, dá para voltar atrás.
 2. **Escolher o LCD** pelas medidas e desenhar as telas nele (LVGL). Confirmar se a leitura da VAN
    convive com o visor na mesma placa ou se convém uma placa para cada função.
 3. **Ajustes, marcha, 0–100 e temas**, com o botão da haste.
-4. **App Android** para música, capa, hora e cor. No iPhone, um app comum não tem acesso à música de outros apps.
+4. **Música, hora e cor.** Dois caminhos:
+   - *iPhone, sem app:* o ESP32 lê música, artista e álbum por Bluetooth LE (Apple Media Service) e a hora
+     (Current Time Service). Não traz a capa. Cor e brilho ficam na página web.
+   - *Tablet Android, com app próprio, como no vídeo:* inclui a capa, mas só da música que toca no tablet.
 5. **Instalação definitiva:** fonte protegida, suporte impresso em 3D e acabamento.
 
 ## 8. Referências
