@@ -115,6 +115,10 @@ Medidas de anúncios e fichas de painéis equivalentes; conferir o desenho do ve
   Com touch o vidro sobe para 162,5 × 67,9 mm. A opção com *Arduino Shield* não serve para o ESP32.
 - A placa (32 × 48,2 mm) guarda a imagem, gera o sinal RGB e alimenta a luz de fundo (9 V, 75 a 100 mA).
   O fabricante testou o conjunto com o ESP32-WROOM-32, a mesma placa da fase 1.
+- O display encaixa direto no CON2 da placa; o conector ZIF avulso de 40 pinos é dispensável.
+- O CON1 é para cabo flat de 20 vias, passo de 1,0 mm (medido no desenho). Para chegar ao ESP32, usar um
+  **adaptador FFC/FPC de 20 vias, 1,0 mm, para DIP 2,54 mm**. O cabo pode inverter a numeração:
+  conferir GND e VDD com o multímetro antes de energizar.
 - Brilho de 550 cd/m²; a ficha informa que **não** é próprio para sol direto.
 - Ficha, exemplo para ESP32 e modelo 3D (STEP) na
   [página do produto](https://www.buydisplay.com/bar-type-6-2-inch-360x960-ips-tft-lcd-display-spi-rgb-interface).
