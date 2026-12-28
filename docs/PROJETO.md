@@ -106,14 +106,47 @@ Medidas de anúncios e fichas de painéis equivalentes; conferir o desenho do ve
 | Display | Módulo (mm) | Área ativa (mm) | Interface | Situação |
 |---|---|---|---|---|
 | 7,84" 1280×400 | ~205 × 67 × 4,6 | 190 × 59 | MIPI DSI | Não cabe na carcaça de 180 × 58; exige ESP32-P4 |
-| 6,2" 960×360 (ER-TFT062-1 ou equivalente) | ~155 × 58 a 60 × 2,3 | 147 × 55 | RGB + SPI | Candidato, no limite da altura; ESP32-S3 |
+| **6,2" 960×360 (ER-TFT062-1)** | 156 × 59,9 × 2,3 | 147,5 × 55,3 | RGB + SPI | **Escolhido**, sem touch; ESP32 comum + placa LT7680 |
 | 4,58" 960×320 (ER-TFT4.58-1) | 118 × 40 × 2 | 110 × 37 | RGB + SPI | Cabe com folga, mas é pequeno; ESP32-S3 |
+
+### Display escolhido: ER-TFT062-1 com placa controladora LT7680
+
+- Comprar no mesmo pedido: display **sem touch** + **LT7680 Controller Board with FFC and ZIF Connector** (ER-PCBA5981-1).
+  Com touch o vidro sobe para 162,5 × 67,9 mm. A opção com *Arduino Shield* não serve para o ESP32.
+- A placa (32 × 48,2 mm) guarda a imagem, gera o sinal RGB e alimenta a luz de fundo (9 V, 75 a 100 mA).
+  O fabricante testou o conjunto com o ESP32-WROOM-32, a mesma placa da fase 1.
+- Brilho de 550 cd/m²; a ficha informa que **não** é próprio para sol direto.
+- Ficha, exemplo para ESP32 e modelo 3D (STEP) na
+  [página do produto](https://www.buydisplay.com/bar-type-6-2-inch-360x960-ips-tft-lcd-display-spi-rgb-interface).
+
+| Placa LT7680 (CON1) | ESP32 |
+|---|---|
+| 1, 2 GND | GND |
+| 3, 4 VDD | 5V |
+| 5 CS | GPIO 5 |
+| 6 SDO | GPIO 19 |
+| 7 SDI | GPIO 23 |
+| 8 SCLK | GPIO 18 |
+| 9 BL | 3V3 (ou um GPIO com PWM, para o dimmer) |
+| 11 RESET | GPIO 16 |
+| 16 LCD_CS | GPIO 14 |
+| 18 LCD_DIN | GPIO 12 |
+| 19 LCD_SCLK | GPIO 13 |
+
+O GPIO 4 continua livre para a VAN. O GPIO 12 define a tensão da memória ao ligar: se a placa não iniciar,
+trocar esse sinal de pino no programa.
+
+### Moldura em 3D
+
+O módulo (59,9 mm) é mais alto que a carcaça original (58 mm), então a peça substitui a carcaça inteira.
+Prever 0,5 mm de folga em volta do display, espaço atrás para as duas placas e o cabo, e aba contra o sol.
+Usar PETG, ABS ou ASA; PLA deforma com o calor do painel.
 
 ## 7. Fases
 
 1. **Ler a VAN** e mostrar no celular. *Código pronto; falta testar no carro.*
-2. **Escolher o LCD** pelas medidas e desenhar as telas nele (LVGL). Confirmar se a leitura da VAN
-   convive com o visor na mesma placa ou se convém uma placa para cada função.
+2. **Desenhar as telas no LCD** pela placa LT7680. Confirmar se a leitura da VAN convive com o visor
+   no mesmo ESP32; se houver erros de leitura, usar um ESP32 para cada função.
 3. **Ajustes, marcha, 0–100 e temas**, com o botão da haste.
 4. **Música, hora e cor.** Dois caminhos:
    - *iPhone, sem app:* o ESP32 lê música, artista e álbum por Bluetooth LE (Apple Media Service) e a hora
