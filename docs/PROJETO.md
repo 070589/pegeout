@@ -5,7 +5,7 @@
 - Peugeot 206 1.6 Feline 2006. Câmbio: a confirmar.
 - Rádio não original: localizar os fios da VAN no chicote antes de ligar.
 - iPhone para uso diário e tablet Android disponível.
-- Medidas do visor central: pendentes.
+- Visor central atual: cerca de 180 × 58 × 75 mm por fora (medida de anúncio, a confirmar). Janela visível: pendente.
 
 ## 1. O que os vídeos mostram
 
@@ -98,6 +98,16 @@ Com a moldura do visor central solta, anote:
 
 O LCD precisa ser em barra, IPS e com brilho alto, para ser lido no sol.
 Guarde o visor original: se algo no carro depender dele, dá para voltar atrás.
+
+### Displays avaliados
+
+Medidas de anúncios e fichas de painéis equivalentes; conferir o desenho do vendedor antes de comprar.
+
+| Display | Módulo (mm) | Área ativa (mm) | Interface | Situação |
+|---|---|---|---|---|
+| 7,84" 1280×400 | ~205 × 67 × 4,6 | 190 × 59 | MIPI DSI | Não cabe na carcaça de 180 × 58; exige ESP32-P4 |
+| 6,2" 960×360 (ER-TFT062-1 ou equivalente) | ~155 × 58 a 60 × 2,3 | 147 × 55 | RGB + SPI | Candidato, no limite da altura; ESP32-S3 |
+| 4,58" 960×320 (ER-TFT4.58-1) | 118 × 40 × 2 | 110 × 37 | RGB + SPI | Cabe com folga, mas é pequeno; ESP32-S3 |
 
 ## 7. Fases
 
